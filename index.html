@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mobile-App</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="images/undraw_fast-loading_ae60.svg"
+    />
+    <!--======== custom css file link ========= -->
+    <link rel="stylesheet" href="src/output.css" />
+    <!--======== custom vue.js cdn link ========= -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div id="app" class="bg-gray-200 py-20 flex gap-5">
+      <div
+        class="product-image bg-white border-2 border-white rounded-2xl shadow-md ml-4"
+      >
+        <div class="product-state text-center mb-6">
+          <span
+            v-if="mandatory>10"
+            class="rounded-full py-2 px-3 text-center bg-green-400 text-white"
+          >
+            in stock</span
+          >
+          <span
+            v-else-if="mandatory <= 10 && mandatory> 0"
+            class="rounded-full py-2 px-3 text-center bg-yellow-300 text-white"
+          >
+            Almost sold out!</span
+          >
+          <span
+            v-else="mandatory=0"
+            class="rounded-full py-2 px-3 text-center bg-red-400 text-white"
+          >
+            out of stock</span
+          >
+        </div>
+        <img :src="image" alt="" class="block w-100" />
+        <div
+          v-for="mobile in mobiles"
+          :key="mobile.color"
+          @click="updateImage(mobile.src)"
+          :style="{backgroundColor: mobile.color}"
+          class="product-color inline-block p-5 my-2 mx-8 rounded-full cursor-pointer"
+        >
+          {{}}
+        </div>
+      </div>
+      <div
+        class="product-desc bg-white text-center w-100 rounded-2xl shadow-md ml-4"
+      >
+        <h1 class="text-2xl font-extrabold tracking-wide mt-5 underline">
+          {{title}}
+        </h1>
+        <p class="mt-4">{{desc}}</p>
+        <h3 class="text-lg font-bold mt-7 bg-gray-100">Mobile Features</h3>
+
+        <ul class="mt-3">
+          <li v-for="feature in features" :key="feature" class="leading-8">
+            {{ feature }}
+          </li>
+        </ul>
+
+        <button
+          class="bg-blue-500 text-white py-2 px-4 rounded-full mt-6 hover:bg-blue-700 cursor-pointer"
+          @click="addToCart()"
+          :disabled="mandatory === 0"
+        >
+          Add to Cart
+        </button>
+
+        <div
+          class="cart w-17 h-15 fixed top-15 right-5 bg-white flex items-center justify-center"
+        >
+          cart({{ cart }})
+        </div>
+      </div>
+      <!--======================= note ====================== -->
+      <p class="text-sm text-gray-600 mt-2">{{ note }}</p>
+    </div>
+
+    <!--======== custom js file link ========= -->
+    <script src="./js/script.js"></script>
+  </body>
+</html>
